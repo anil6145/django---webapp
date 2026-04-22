@@ -1,0 +1,27 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>📝 Register</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email">
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button class="auth-btn">Register</button>
+        </form>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <a href="/login/" class="auth-link">Already have an account?</a>
+    </div>
+</div>
+
+{% endblock %}

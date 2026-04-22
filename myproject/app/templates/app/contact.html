@@ -1,0 +1,43 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Contact Us 📩</h1>
+</div>
+
+<div style="text-align:center; padding:40px;">
+   <form method="POST" style="max-width:400px; margin:auto;">
+    {% csrf_token %}
+
+    <!-- Show errors -->
+    <div>
+        {{ form.name.label_tag }}
+        {{ form.name }}
+    </div>
+
+    <div>
+        {{ form.email.label_tag }}
+        {{ form.email }}
+    </div>
+
+    <div>
+        {{ form.message.label_tag }}
+        {{ form.message }}
+    </div>
+</form>
+
+<p id="successMsg" style="color:green; display:none;">
+    ✅ Message sent successfully!
+</p>
+
+<div id="errorMsg" style="color:red;"></div>
+
+    <button class="btn" style="width:30%; margin-top:10px;">
+        Send Message
+    </button>
+</form>
+
+</div>
+
+{% endblock %}
